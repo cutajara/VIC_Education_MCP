@@ -5,4 +5,5 @@ fastmcp==4.2.8
 chromadb==1.5.9
 bm25s==0.3.17
 pandas==3.1.2
+stop-words==2025.11.4
 pytest

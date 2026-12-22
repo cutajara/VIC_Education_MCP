@@ -2,6 +2,7 @@
 import re
 import sqlite3
 from pathlib import Path
+from stop_words import get_stop_words
 
 DB_PATH = Path(__file__).with_name("vc2.db")
 
@@ -166,9 +167,27 @@ def _fts_query(text: str, op: str) -> str:
     return f" {op} ".join(f'"{w}"' for w in words)
 
 
+def remove_stop_words(text: str)->str:
+
+    stop_words = set(get_stop_words('en'))
+
+    filtered = [w for w in text.lower().split() if w not in stop_words]
+    if len(filtered) ==0:
+        stripped_query = text # if all words are stop words then just return orginal string
+        
+    else:
+        stripped_query = ' '.join(filtered)
+        
+    return stripped_query
+
 def search_curriculum(query: str, learning_area: str | None = None,
-                      level: str | None = None, limit: int = 10) -> dict:
+                      level: str | None = None, limit: int = 10,
+                      remove_query_stopwords = True) -> dict:
     limit = max(1, min(limit, MAX_LIMIT))
+    
+    if remove_query_stopwords:
+        query = remove_stop_words(query)
+    
     if not _fts_query(query, "AND"):
         raise CurriculumError("Query is empty. Give a few words, e.g. 'adding fractions' or 'photosynthesis'.")
 
