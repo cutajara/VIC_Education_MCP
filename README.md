@@ -67,6 +67,8 @@ python test_server.py        # calls every tool and prints the results
 pytest -v                    # unit tests
 ```
 
+GitHub Actions uses `uv` to install dependencies and runs the pytest suite on pushes and pull requests. This includes an in-memory FastMCP client test that checks tool registration and a tool call.
+
 `python server.py` starts the server over **stdio**, which is how desktop clients launch it. It doesn't open a port. To get a local HTTP endpoint instead, run:
 
 ```python
