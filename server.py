@@ -36,7 +36,7 @@ def list_learning_areas(learning_area: str | None = None) -> dict:
 @mcp.tool()
 @friendly
 def search_curriculum(query: str, learning_area: str | None = None,
-                      level: str | None = None, limit: int = 10) -> dict:
+                      level: str | None = None, limit: int = 10, remove_query_stopwords = True) -> dict:
     """Search Victorian Curriculum content descriptions by topic, using the
     curriculum's own wording and its classroom examples (elaborations).
 
@@ -44,9 +44,11 @@ def search_curriculum(query: str, learning_area: str | None = None,
     "where does the curriculum cover photosynthesis?". Returns ranked matches
     with codes, levels and short snippets; call get_content_description with a
     code for the full record. `level` accepts "Year 5", "Level 5" or "Foundation".
-    Optional filters: learning_area (e.g. "Mathematics"), level. Max 25 results.
+    Optional filters: learning_area (e.g. "Mathematics"), level. Max 25 results, 
+    remove_query_stopwords removed stop words from the query string by default    
+    
     """
-    return curriculum.search_curriculum(query, learning_area, level, limit)
+    return curriculum.search_curriculum(query, learning_area, level, limit, remove_query_stopwords)
 
 
 @mcp.tool()

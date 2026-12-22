@@ -309,3 +309,9 @@ def test_progression_unknown_strand_lists_strands():
     with pytest.raises(c.CurriculumError) as e:
         c.get_progression("Mathematics", "Knitting")
     assert "Algebra" in str(e.value)
+
+
+def test_remove_stop_words():
+    assert "seasons" == c.remove_stop_words("why do we have seasons")
+    assert "seasons earth" == c.remove_stop_words("why do we have seasons on earth")
+    assert "and" == c.remove_stop_words("and")
